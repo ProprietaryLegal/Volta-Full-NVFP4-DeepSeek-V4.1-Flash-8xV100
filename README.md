@@ -48,7 +48,7 @@ What it does:
 - A launcher that refuses to start when a server already listens or a card has a compute process, and a loader that
   requires every routed-expert key of the profile, with no default.
 
-## Second release (2026-11-11, commit `b543e49`): what changed
+## Second release (2026-11-11, commit `c637ac8`): what changed
 
 No code changed. This build's own multiple-choice accuracy was measured, with this repository's profile, as the
 reference arm of a closeness test (MEASURED 2026-11-11, conditions B). The test, its rules, receipts and scores are
@@ -63,7 +63,7 @@ What the figure says: how often this build picks the right answer on a fixed pub
 expert at NVIDIA's NVFP4 values. It does not by itself say how close the build is to the unquantized model, or that its
 answers are good enough for a given kind of work.
 
-## First release (2026-11-10, commit `fabfca1`): what it held
+## First release (2026-11-10, commit `a625df2`): what it held
 
 Published on its own on 2026-11-10, after its first publication as the two-tier mode of a related PLI Labs build (see
 [Related builds](#related-builds)), with the engine source and patches and the harness as released then, the two-tier

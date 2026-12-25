@@ -5,7 +5,7 @@ ESTIMATED (arithmetic shown) or UPSTREAM (the named source). The raw receipts ar
 published; this page reduces them to tables and names the receipt each row comes from (paths under the build's
 `logs/`).
 
-This page is the part of Volta Max uPLIft's measurements page at commit `79dc164` that covers this build, which
+This page is the part of Volta Max uPLIft's measurements page at commit `e35a161` that covers this build, which
 was called the two-tier mode there. The tables keep that name. Nothing was measured when this repository was split
 from Volta Max uPLIft.
 
