@@ -1,6 +1,6 @@
 # Engine
 
-This build runs on the engine of [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4)
+This build runs on the engine of [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017)
 (1Cat-vLLM #1277 with Volta sPLIt's patch series and production patches). It adds two files and changes three.
 
 ## New files (`src/`)

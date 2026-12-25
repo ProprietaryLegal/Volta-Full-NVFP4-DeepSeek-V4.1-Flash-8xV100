@@ -3,7 +3,7 @@
 This build is PLI Labs' work: the exact NVFP4 to MXFP4 pack conversion and its checks, the native expert path, the
 residency on the cards and in host RAM, the per-stage reserve, the harness scripts and the measurements. It was first
 published as the two-tier mode of [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4). It runs on the
-engine of our earlier build, [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4),
+engine of our earlier build, [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017),
 and stands on the projects below. Each is credited where its code or ideas are used. If you build on this repository,
 please credit them too. If we have missed or misdescribed anyone's contribution, please open an issue and we will
 correct it. Pull request authors were checked on GitHub on 2026-11-09.
@@ -30,7 +30,7 @@ correct it. Pull request authors were checked on GitHub on 2026-11-09.
   - **Peuqui**: [#742](https://github.com/1CatAI/1Cat-vLLM/pull/742), the `sm70_skinny` QPN MoE backend for NVFP4 and
     MXFP4 (`skinny_moe_qpn_sm70`, `qpn_prepack`, the E8M0 rebase), which the native expert path calls;.
   - Every author Volta sPLIt credits for its patch series: see its
-    [CREDITS.md](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/CREDITS.md).
+    [CREDITS.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/CREDITS.md).
 - **Dennis Vertzyas** ([dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny), MIT kernels and docs,
   Apache-2.0 fork patches): the QPN W4A16 kernels and their nibble-interleaved prepack, which reach 1Cat-vLLM through
   #742, and the Volta bandwidth findings (the ~879 GB/s read ceiling). No v100-skinny source file is copied into this
