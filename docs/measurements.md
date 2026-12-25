@@ -17,12 +17,11 @@ Newest first. A later arm is one more row at the top, with its details in a sect
 |---|---|---|---|---|
 | 2026-11-11 | two-tier (this build's profile), the reference of Volta Max uPLIft's closeness test | 513 MMLU questions, greedy, thinking off | accuracy 83.8 % (95 % interval 80.7 % to 86.7 %), 38 without an answer counted as wrong. Repeat on 50 contexts and 50 questions in the same boot: identical on all of them, 1,475 MHz | published with [the test](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/quality/closeness-test) in Volta Max uPLIft (`quality/closeness-test/`) |
 | 2026-11-09 | two-tier, a later boot on the engine with the three-tier changes | short set, general | 18.3 tok/s over the whole request, with 178.95 ms per round and 3.32 tokens per round in decode | `baseline/t3-N2a-g1-tput.out` |
-| 2026-11-09 | two-tier, Volta sPLIt | short sets, context rows, long prompts, harness-shaped test | the sections below | private boot receipts of the same day |
+| 2026-11-09 | two-tier | short sets, context rows, long prompts, harness-shaped test | the sections below | private boot receipts of the same day |
 
 ## How it was measured
 
-- **Host and builds.** The 8-card host (8x V100-SXM2-32GB, two NVLink boards, PP2 x TP4). One build served at a time,
-  and Volta sPLIt and this build were measured on the same day with the same prompts.
+- **Host and builds.** The 8-card host (8x V100-SXM2-32GB, two NVLink boards, PP2 x TP4). One build served at a time.
 - **One request at a time**, greedy (T=0), streamed. A round is one verify pass, counted from the server's draft
   counters. "ms per round" is always decode time (first to last streamed token) divided by rounds.
 - **Two measures of tok/s.** On the short sets, tok/s is the output tokens divided by the whole request time, the
@@ -41,8 +40,8 @@ Newest first. A later arm is one more row at the top, with its details in a sect
 - **Long prompts** (`harness/run/longprompt.py`): public Python source, 48 tokens out, card memory sampled every 15 s
   (`harness/run/memwatch.sh`).
 - **Harness-shaped tests**: `harness/run/harness_shape.py` (one chat, a 216K-token public prompt, thinking on, 300
-  tokens, each follow-up adding the answer and 8,000 characters) and, for Volta sPLIt's first read,
-  `harness/run/harness_loop.py` (a tool loop in the Anthropic Messages API format).
+  tokens, each follow-up adding the answer and 8,000 characters). `harness/run/harness_loop.py` (a tool loop in the
+  Anthropic Messages API format) was not run on this build.
 - **Single-card checks** ran on one card of a separate 4-card V100 test host at a 150 W cap, with no other compute
   process (each check refuses to run otherwise).
 
@@ -54,31 +53,25 @@ tokens per round is output tokens divided by rounds. So tok/s x ms per round giv
 
 | Build | Set | Run 1: ms per round (decode), tok/s (whole request) | Run 2: the same | Tokens per round |
 |---|---|---|---|---|
-| Volta sPLIt | general | 21.48 ms, 136.9 tok/s | 21.57 ms, 137.9 tok/s | |
-| Volta sPLIt | legal-style | 21.54 ms, 118.7 tok/s | 21.62 ms, 118.3 tok/s | |
 | Two-tier | general | 174.64 ms, 18.8 tok/s | 163.37 ms, 20.1 tok/s | 3.32 |
 | Two-tier | legal-style | 87.58 ms, 28.2 tok/s | 81.79 ms, 30.2 tok/s | 2.52 |
 
 Within-boot noise on two-tier was 6.5 %. A later two-tier boot, on the engine with the three-tier changes, gave
 18.3 tok/s (178.95 ms per round) on the general set (`baseline/t3-N2a-g1-tput.out`), 2.5 % per round from run 1 above.
 
-Time to first token on the short sets: Volta sPLIt 0.37 to 0.45 s and two-tier 0.69 s.
+Time to first token on the short sets: 0.69 s.
 
 ## Context
 
-| Context tokens | Volta sPLIt | Two-tier |
-|---|---|---|
-| 46 | 125.9 tok/s | 33.7 tok/s (79.07 ms) |
-| 30,795 | 103.2 tok/s, read 11.8 s | 30.6 tok/s (82.54 ms), read 21.7 s |
-| 106,531 | 101.0 tok/s, read 38.2 s | 31.5 tok/s (84.16 ms), read 67.9 s |
-| 257,741 | 98.1 tok/s (26.85 ms), read 88.7 s | |
-| 303,004 | | 30.2 tok/s (87.19 ms), read 190.0 s |
+| Context tokens | Two-tier |
+|---|---|
+| 46 | 33.7 tok/s (79.07 ms) |
+| 30,795 | 30.6 tok/s (82.54 ms), read 21.7 s |
+| 106,531 | 31.5 tok/s (84.16 ms), read 67.9 s |
+| 303,004 | 30.2 tok/s (87.19 ms), read 190.0 s |
 
-Prompt reading from these rows, in prompt tokens per second (arithmetic): Volta sPLIt 2,610 / 2,789 / 2,906;
-two-tier 1,419 / 1,569 / 1,595 (303,004 tokens). The tool loop's first read of 216,245 tokens
-([Harness-shaped tests](#harness-shaped-tests)) ran at 2,946 tok/s on Volta sPLIt. The README's prompt-reading row
-covers these context rows and, for Volta sPLIt, that first read: 2,610 to 2,946 and 1,419 to 1,595 tok/s. Speed
-tests stop at about 250K tokens of context. The longest prompt used since is 257,741 tokens. The two-tier row of 303,004 tokens was run before that limit.
+Prompt reading from these rows, in prompt tokens per second (arithmetic): 1,419 / 1,569 / 1,595 (30,795, 106,531 and
+303,004 tokens). Speed tests stop at about 250K tokens of context; the row of 303,004 tokens was run before that limit.
 
 ## Long prompts and memory (two-tier)
 
@@ -116,11 +109,9 @@ Two-tier, one chat, 216K-token public prompt, thinking on, 300 tokens per reques
 
 Every follow-up re-read the whole prompt. That is the test's own doing, not an engine defect: the engine keeps a
 prompt only when the next request repeats the previous sequence, generated tokens included, to within 124 tokens of
-its end, and this test drops the reasoning of earlier turns. Volta sPLIt on the same test also re-read (first token
-78.0, 74.9 and 76.5 s).
+its end, and this test drops the reasoning of earlier turns.
 
-Volta sPLIt, tool loop (`harness_loop.py`, Anthropic Messages API format, thinking on): first read 216,245 tokens in
-73.4 s (2,946 tok/s). This build did not run the tool loop.
+This build did not run the tool loop.
 
 ## Single-card checks (test host, one card, 150 W)
 
