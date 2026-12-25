@@ -159,8 +159,7 @@ How to read these figures:
   host-RAM experts over PCIe, not attention over a long context (ESTIMATE, from the single-card costs below).
 - **General text decodes at about half the legal-style speed** (174.64 against 87.58 ms per round, run 1). The
   experts kept on the cards were chosen from a private routing tally, and general text routes to host-RAM experts more
-  often. By the tally, 0.841 % of decode routes go to host-RAM experts on the first stage and 1.392 % on the second;
-  each such read costs about 1.0 to 1.4 ms per layer at 6 rows (one card).
+  often; each such read costs about 1.0 to 1.4 ms per layer at 6 rows (one card).
 - **The two measures of tok/s differ.** A short-set tok/s is lower than tokens per round divided by the decode time per
   round. For example, general set, run 1: 3.32 tokens per round at 174.64 ms gives 19.0 tok/s (ARITHMETIC) against
   18.8 tok/s over the whole requests; the difference is mostly the wait for the first token.
@@ -224,11 +223,6 @@ Answer quality in use is not established by these figures.
 | Other ways to serve a host expert | copy-engine DMA 743.7 us per expert (6.6 GB/s), linear to 6 experts, and host-issued copies cannot be captured in a graph; GPU gather 1,014.8 us (1 expert) to 7,788 us (6); AVX2 host compute 2,953.7 us per expert across 4 tensor-parallel slices (10 threads), activation round trip 57.1 us | single-card checks |
 | Prompt staging, 512 rows, every expert staged | 65 to 93 ms against 5.2 to 5.5 ms all on the card | single-card checks |
 | MXFP4 Engram rows from NVIDIA's pack | bit-equal to FP32 in FP16 on 2 x 4,098 rows; 0.91 to 1.01 M rows/s against 4.2 to 4.6 M rows/s for the IQ4_NL table (eager) | single-card checks |
-
-ESTIMATE from the rows above and the tally (6 tokens x top-6 routes per round, independent tokens, 1.33 distinct host
-experts per layer per round on average), in ms per round: all experts on the cards 36.1; zero copy 96.9; DMA 69.8 to
-79.8; GPU gather 84.8 to 94.8; host compute 190 to 200. No path comes within about 10 ms per round of all experts on the
-cards.
 
 ### Run-time inputs
 
