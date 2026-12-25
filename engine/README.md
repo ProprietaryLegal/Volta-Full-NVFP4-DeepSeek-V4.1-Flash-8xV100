@@ -32,8 +32,8 @@ build's file exactly. Apply in the engine source root with `patch -p1`.
 
 Paths are written with `$LANE` (this build's root, with `engine/`, `models/`, `packs/` and `run/` under it). The
 shell scripts and Python files read it from the environment and stop when it is not set; in the YAML profiles
-replace it with your path. The launcher and profiles run from `$LANE/run/` (the copy commands are in the README's
-Reproduce section). The profiles name the
+replace it with your path. The launcher and profiles run from `$LANE/run/` (the copy commands are in
+[RUNNING.md](../RUNNING.md)). The profiles name the
 private tally file (`engine/private/p16-tally.npz`); point `nvfp4_8r_tally` at your own.
 
 The compiled libraries the launcher names (`v41k.so`, `v41idx.so`, `v41pidx.so`, the sparse prefill library) are the

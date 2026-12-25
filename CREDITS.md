@@ -15,7 +15,7 @@ correct it. Pull request authors were checked on GitHub on 2026-11-09.
   (served as released, FP8), the config and tokenizer, and the Engram design.
 - **NVIDIA** ([nvidia/DeepSeek-V4.1-Flash-1017-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4),
   MIT): the NVFP4 pack whose routed experts this build folds to MXFP4 and serves, revision `480550d3`; its MXFP4 Engram
-  tables, which this build can also read; and the accuracy table quoted in the README.
+  tables, which this build can also read; and its own accuracy table, which the README refers to.
 - **ISTA-DASLab** ([DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF),
   MIT): the GSQ-RCO quantization. This build takes the non-expert tensors and the IQ4_NL Engram from it, as Volta sPLIt
   does. It does not load that file's routed-expert records.
@@ -28,7 +28,7 @@ correct it. Pull request authors were checked on GitHub on 2026-11-09.
     V100 that Volta sPLIt ports to two boards. Its loader, GGUF expert method and Engram reader are the files this build
     changes.
   - **Peuqui**: [#742](https://github.com/1CatAI/1Cat-vLLM/pull/742), the `sm70_skinny` QPN MoE backend for NVFP4 and
-    MXFP4 (`skinny_moe_qpn_sm70`, `qpn_prepack`, the E8M0 rebase), which the native expert path calls;.
+    MXFP4 (`skinny_moe_qpn_sm70`, `qpn_prepack`, the E8M0 rebase), which the native expert path calls.
   - Every author Volta sPLIt credits for its patch series: see its
     [CREDITS.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/CREDITS.md).
 - **Dennis Vertzyas** ([dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny), MIT kernels and docs,
