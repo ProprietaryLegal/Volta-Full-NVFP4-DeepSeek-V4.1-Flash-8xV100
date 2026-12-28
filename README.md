@@ -1,6 +1,8 @@
 # Volta Full NVFP4: DeepSeek-V4.1-Flash-1017 on eight V100-SXM2 32 GB cards with every routed expert at exactly NVIDIA's NVFP4 precision, the most-used on the cards and the rest read from host RAM (PP2 x TP4)
 
-> **Superseded.** This build of November 2026 is kept as a record and cannot be run from this repository alone; for eight V100 cards use its replacement, [DeepSeek Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4).
+![Volta Full NVFP4, a build for an October model, superseded by V-8](docs/img/banner.png)
+
+> **Superseded.** This build of November 2026 is kept as a record and cannot be run from this repository alone; for eight V100 cards use its replacement, [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4).
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
