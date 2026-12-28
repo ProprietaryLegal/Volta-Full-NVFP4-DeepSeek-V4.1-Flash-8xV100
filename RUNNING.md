@@ -15,7 +15,7 @@ Volta sPLIt repository (the `PROD` of the scripts), `<engine>` the engine source
 
 1. Build the Volta sPLIt engine (1Cat-vLLM [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) with Volta sPLIt's
    patch series and production patches) as
-   [step 1 of its RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/RUNNING.md#1-the-engine-and-its-patches)
+   [step 1 of its RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/RUNNING.md#1-the-engine-and-its-patches)
    describes, in its own venv (Python 3.12), with its compiled libraries (`v41k.so`, `v41idx.so`, `v41pidx.so`, the
    sparse prefill library). The launcher stops if one is missing.
 2. Apply this repository's three patches in the engine source root. Each is a unified diff against the Volta sPLIt
