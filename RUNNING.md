@@ -9,25 +9,37 @@ There is no prebuilt package: you build the packs from NVIDIA's files and choose
 routing tally of your own.
 
 Placeholders: `<build>` is this build's root on your host (the `LANE` of the scripts), `<volta-split>` a checkout of the
-Volta sPLIt repository (the `PROD` of the scripts), `<engine>` the engine source tree. Use absolute paths.
+Volta sPLIt branch `volta-split-1017` (the `PROD` of the scripts), `<engine>` the engine source tree. Use absolute paths.
+
+From this repository’s root set the paths first. Use a fresh checkout for the archive.
+
+```bash
+export REPO="$PWD" LANE="/path/to/build" PROD="/path/to/volta-split"
+export ENGINE="$LANE/engine/src"
+mkdir -p "$LANE/engine"
+git clone --branch volta-split-1017 --single-branch https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4 "$PROD"
+```
 
 ## 1. The engine
 
-1. Build the Volta sPLIt engine (1Cat-vLLM [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) with Volta sPLIt's
+The steps below record the November installation. Use `$LANE/engine/src` and `$LANE/engine/venv` for the source and venv. The Volta sPLIt guide calls them `src-pp2` and `.venv-pp2`. Install the patched wheel in that venv before building the libraries. The launcher imports the wheel first.
+
+**The public tree differs from the deployed one.** The archived series through 0059 gives tree `e082b9540245`. In the [December 25 check](https://huggingface.co/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100/blob/main/RUNNING.md#1-the-engine), the five changes in `gguf_moe.patch` applied 28 lines earlier. The resulting hash starts with `0fe2d4f0` instead of `ce09ad9d`. The November results describe the deployed engine.
+
+1. Prepare the Volta sPLIt engine (1Cat-vLLM [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) with Volta sPLIt's
    patch series and production patches) as
    [step 1 of its RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/RUNNING.md#1-the-engine-and-its-patches)
    describes, in its own venv (Python 3.12), with its compiled libraries (`v41k.so`, `v41idx.so`, `v41pidx.so`, the
    sparse prefill library). The launcher stops if one is missing.
-2. Apply this repository's three patches in the engine source root. Each is a unified diff against the Volta sPLIt
+2. The original installation applied these three patches in the engine source root. Check the base hashes before proceeding. Each is a unified diff against the Volta sPLIt
    engine file as deployed on 2026-11-09, and its header gives the sha256 of that base file and of the result.
 
    ```bash
-   cd <engine>
-   for p in <this-repo>/engine/patches/*.patch; do patch -p1 < "$p"; done
+   (cd "$ENGINE" && for p in "$REPO"/engine/patches/*.patch; do patch -p1 < "$p" || exit 1; done)
    ```
 
 3. Copy the two new files of [engine/src/](engine/src/) (`nvfp4_8r_native.py`, `nvfp4_8r_tiers.py`) into the same paths
-   of the engine's `vllm` tree.
+   of the engine's `vllm` tree. Install the patched wheel in `$LANE/engine/venv`.
 
 ## 2. The cards and the weights
 
@@ -35,20 +47,24 @@ Eight V100-SXM2 32 GB cards on two NVLink boards of four. Tensor parallelism sta
 the two pipeline stages goes over PCIe. The host needs pinned RAM for the experts that do not fit on the cards (about
 101 GB with our tally, ESTIMATE).
 
-Download into `<build>/models/`:
+ISTA-DASLab removed revision `ad1e8991` on December 27, 2026. Its replacement uses a different shard layout. The original four IQ2_XXS files and the IQ4_NL Engram file are still in `gguf/` and `engram/` of the [Volta Max uPLIft package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4). Use those files for this recipe. The [V-8 template](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/config/template.gguf.xz) contains tensor information and four integer tables. It carries no model weights.
+
+Download into `$LANE/models/`:
 
 - NVIDIA's pack, `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` at revision `480550d3`;
 - the ISTA-DASLab GSQ-RCO GGUF (the profile reads its first shard and the IQ4_NL Engram file);
 - DeepSeek's config and tokenizer, and the DSpark drafter.
 
+From the package, put `gguf/`, `engram/` and `base/` under `$LANE/models/`. Use its `dspark/` folder as `$LANE/models/dspark-v41/`. The [Hugging Face instructions](https://huggingface.co/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100/blob/main/RUNNING.md#2-the-cards-and-the-weights) describe the preconverted expert option. For conversion, install `huggingface_hub` for the Python used by the copy script.
+
 Copy and check NVIDIA's pack. [harness/run/copy_weights.sh](harness/run/copy_weights.sh) copies it from a local
-download, checks every file's sha256 against the Hugging Face record, stops at the first failure and prints
+download, checks every size and each LFS file’s sha256 against the Hugging Face record, stops at the first failure and prints
 `ALL-VERIFIED`:
 
 ```bash
-export LANE=<build>
+set -o pipefail
 mkdir -p "$LANE/logs"
-WEIGHTS_SRC=<local download of the NVIDIA pack> bash harness/run/copy_weights.sh | tee "$LANE/logs/copy_weights.log"
+WEIGHTS_SRC="/path/to/NVIDIA-pack" bash harness/run/copy_weights.sh | tee "$LANE/logs/copy_weights.log"
 ```
 
 It writes the pack to `$LANE/models/DeepSeek-V4.1-Flash-1017-NVFP4`. The pack readers of the next step take
@@ -58,6 +74,14 @@ It writes the pack to `$LANE/models/DeepSeek-V4.1-Flash-1017-NVFP4`. The pack re
 
 Provide a decode routing tally: routing counts per layer and expert from your own traffic, in the array layout that
 `choose_residency` reads (see `nvfp4_8r_native.py`). Ours is private and not published.
+
+Copy the converter before running it.
+
+```bash
+mkdir -p "$ENGINE/benchmarks/nvfp4_8r"
+cp -r "$REPO/harness/benchmarks/nvfp4_8r/." "$ENGINE/benchmarks/nvfp4_8r/"
+bash "$REPO/harness/benchmarks/nvfp4_8r/run_p1.sh"
+```
 
 Build and check the packs on CPU with [run_p1.sh](harness/benchmarks/nvfp4_8r/run_p1.sh), which runs three modules in
 order from `$LANE` with the engine's Python through `uv run`, and no card (`CUDA_VISIBLE_DEVICES=''`):
@@ -78,13 +102,20 @@ build's root (with `engine/venv/`, `engine/src/`, `models/` and `packs/`), `PROD
 scripts). From this repository's root:
 
 ```bash
-export LANE=<build> PROD=<volta-split>
+cd "$REPO"
 mkdir -p "$LANE/run/state" "$LANE/run/cache" "$LANE/logs/baseline" "$LANE/engine/src/benchmarks/nvfp4_8r"
 cp engine/configs/* harness/run/* "$LANE/run/"
-cp harness/benchmarks/nvfp4_8r/* "$LANE/engine/src/benchmarks/nvfp4_8r/"
+cp -r harness/benchmarks/nvfp4_8r/. "$LANE/engine/src/benchmarks/nvfp4_8r/"
 ```
 
-Copy Volta sPLIt's run tools into `$LANE/run/tools/` (`env.sh` puts them on the Python path). When `LANE` or `PROD` is
+The public branch has no `run/tools/` folder. The measurement scripts look for the harness at `$PROD/1cat-1277/bench5`. Link it to the published folder in a fresh checkout.
+
+```bash
+mkdir -p "$PROD/1cat-1277"
+ln -s "$PROD/harness" "$PROD/1cat-1277/bench5"
+```
+
+For profiles under `$LANE/run/`, replace literal `$LANE` with the absolute path before launch. When `LANE` or `PROD` is
 not set, the shell scripts stop with a message and the Python files stop with a `KeyError` naming the variable. Set
 both; do not edit the scripts.
 
@@ -126,7 +157,7 @@ Start:
 
 ```bash
 cd "$LANE/run"
-PROFILE=serve-nvfp4-pp2.yaml CUDA_VISIBLE_DEVICES=<first board's four indices>,<second board's four> bash run_serve.sh nvfp4
+PROFILE=serve-nvfp4-pp2.yaml CUDA_VISIBLE_DEVICES="${CARD_ORDER:?set eight comma-separated indices in board order}" bash run_serve.sh nvfp4
 ```
 
 The last word names the server's log and pid files, `$LANE/run/state/nvfp4.log` and `.pid`. `env.sh` sets the card
@@ -175,7 +206,7 @@ For example:
 
 ```bash
 cd "$LANE/run"
-bash measure_boot.sh http://127.0.0.1:<port> my-boot 1
+bash measure_boot.sh http://127.0.0.1:18043 my-boot 1
 ```
 
 The legal-style prompt file is not published. Any file of one public prompt per line works, saved as

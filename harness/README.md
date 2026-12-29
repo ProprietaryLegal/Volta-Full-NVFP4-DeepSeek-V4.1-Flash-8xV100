@@ -14,7 +14,7 @@
 | `harness_loop.py` | a tool loop in the Anthropic Messages API format; `CHATS>1` rotates chats, `BOUNDARY=1` tests a new human message with and without earlier thinking |
 | `arm_measure.sh LABEL short|full [LONG]` | one arm: `measure_boot.sh`, then for `full` the context rows and the tool loop |
 | `swap_arm.sh PREV NEXT PROFILE [SLOTS]` | stops one lane server by its recorded process group (only with no request running) and boots the next |
-| `copy_weights.sh` | copies the NVIDIA pack from `$WEIGHTS_SRC` and checks every file against the Hugging Face sha256; prints `ALL-VERIFIED` |
+| `copy_weights.sh` | copies the NVIDIA pack from `$WEIGHTS_SRC` and checks every file size and each LFS SHA-256 against Hugging Face; prints `ALL-VERIFIED` |
 
 All of them send one request at a time, use public text only, record numbers only (no prompt or generated text) and
 stop at the first failure. They call the Volta sPLIt harness scripts (`warmup.py`, `ab_t1_v2.py`) under

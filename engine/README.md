@@ -1,6 +1,6 @@
 # Engine
 
-This build runs on the engine of [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017)
+This build runs on the engine of [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017)
 (1Cat-vLLM #1277 with Volta sPLIt's patch series and production patches). It adds two files and changes three.
 
 ## New files (`src/`)
@@ -13,8 +13,7 @@ This build runs on the engine of [Volta sPLIt](https://github.com/ProprietaryLeg
 ## Changed files (`patches/`)
 
 Each patch is a unified diff against the Volta sPLIt engine file as deployed on 2026-11-09. Its header gives the
-sha256 of that base file and of the result; the assembler checked that applying the patch to the base reproduces this
-build's file exactly. Apply in the engine source root with `patch -p1`.
+sha256 of that base file and of the result; the assembler checked the deployed base. The published 0059 tree differs. See the [installation notes](../RUNNING.md#1-the-engine) before applying these patches. Apply in the engine source root with `patch -p1`.
 
 | Patch | What changes |
 |---|---|

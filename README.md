@@ -2,7 +2,7 @@
 
 ![Volta Full NVFP4, a build for an October model, superseded by V-8](docs/img/banner.png)
 
-> **Superseded.** This build of November 2026 is kept as a record and cannot be run from this repository alone; for eight V100 cards use its replacement, [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4).
+> **Superseded.** This build of November 2026 is kept as a record and cannot be run from this repository alone; for eight V100 cards use its replacement, [V100 Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4).
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
@@ -13,8 +13,9 @@ Weights: every routed expert is from [nvidia/DeepSeek-V4.1-Flash-1017-NVFP4](htt
 (MIT), folded back to MXFP4 bit for bit. The attention, dense and shared-expert tensors and the IQ4_NL Engram tables
 are the [ISTA-DASLab GSQ-RCO GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) (MIT),
 whose routed-expert records the loader drops before any read; the config, the tokenizer and the DSpark drafter (FP8)
-are DeepSeek's. There is no prebuilt package of this build: you build the packs from NVIDIA's files with the scripts
-here. This repository holds no weights, no packs and no compiled libraries, and it downloads nothing.
+are DeepSeek's. There is no prebuilt package of this build. Make the packs from NVIDIA’s files with the scripts here, or link the preconverted experts with the [Hugging Face helper](https://huggingface.co/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100/blob/main/tools/packs_from_experts.py). This repository holds no weights, no packs and no compiled libraries, and it downloads nothing.
+
+The archived engine differs from the deployed one. See [the patch check](RUNNING.md#1-the-engine) before downloading.
 
 This repository is the build's recipe and record: the engine changes as two new files and three patches in
 [engine/](engine/), the serving profile and launcher in [engine/configs/](engine/configs/), the pack builder, its
@@ -23,7 +24,7 @@ the measurement scripts in [harness/run/](harness/run/), and every measurement i
 [docs/measurements.md](docs/measurements.md). Which experts stay on the cards comes from a decode routing tally
 (aggregate counts per layer and expert), which is private and not published.
 
-The engine is PLI Labs' Volta sPLIt engine: [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the SM70 fork of
+The engine is PLI Labs' [Volta sPLIt engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017): [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the SM70 fork of
 vLLM, with the DeepSeek-V4.1-Flash package of [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) and Volta sPLIt's
 patch series and production patches. This build adds the routed-expert path only. Its experts run on the `sm70_skinny`
 QPN backend of [#742](https://github.com/1CatAI/1Cat-vLLM/pull/742) with Dennis Vertzyas'
@@ -278,14 +279,16 @@ default, because the IQ4_NL table decodes 4 to 5 times more rows per second in e
   v100-skinny measured a read ceiling of about 879 GB/s on a V100-SXM2 and its QPN kernel at 77 % of it at 1 row
   (UPSTREAM). At the official precision the routed experts take about 269 GiB (ESTIMATE: 384 x 35.4M weights x 40 x
   4.25 / 8 bytes), against 256 GiB of card memory in total before attention weights, KV cache and the drafter.
-- The Volta sPLIt engine (1Cat-vLLM #1277 with Volta sPLIt's patch series and production patches) in its own source tree
+- The Volta sPLIt engine (1Cat-vLLM #1277 with Volta sPLIt's patch series and production patches through 0059) in its own source tree
   and venv (Python 3.12), with this repository's two new files and three patches applied, and its compiled libraries
   (`v41k.so`, `v41idx.so`, `v41pidx.so`, the sparse prefill library) built from that engine's source.
-- NVIDIA's NVFP4 pack, the ISTA-DASLab GGUF, DeepSeek's config, tokenizer and drafter, room for the 299,473,305,600
+- NVIDIA's NVFP4 pack or the preconverted experts, the archived GGUF and Engram files, DeepSeek's config, tokenizer and drafter, room for the 299,473,305,600
   bytes of packs, and a decode routing tally of your own.
 - For the measurement scripts, a checkout of the Volta sPLIt repository: they call its harness scripts read-only.
 
 ## Running it
+
+ISTA-DASLab removed revision `ad1e8991` on December 27, 2026. Its replacement uses a different shard layout. The original four IQ2_XXS files and the IQ4_NL Engram file are still in `gguf/` and `engram/` of the [Volta Max uPLIft package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4). Use those files for this recipe. The [V-8 template](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/config/template.gguf.xz) contains tensor information and four integer tables. It carries no model weights.
 
 [RUNNING.md](RUNNING.md) gives the steps: the engine, the weights and their check, the tally and the packs, the run
 directory, the profile, the start and the boot checks, the stop, and the measurement scripts.
@@ -315,7 +318,7 @@ directory, the profile, the start and the boot checks, the stop, and the measure
 ## Related builds
 
 Other PLI Labs builds of DeepSeek-V4.1-Flash-1017 on V100 cards: [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) ·
-[Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md) ·
+[Volta 12X AmPLIfy (1017 archive)](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md) ·
 [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017). The Volta
 architecture and kernel research they stand on: [volta-v100-research](https://github.com/ProprietaryLegal/volta-v100-research).
 
