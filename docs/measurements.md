@@ -15,7 +15,7 @@ Newest first. A later arm is one more row at the top, with its details in a sect
 
 | Date | Build or profile | Test | Result | Receipt |
 |---|---|---|---|---|
-| 2026-11-11 | two-tier (this build's profile), the reference of Volta Max uPLIft's closeness test | 513 MMLU questions, greedy, thinking off | accuracy 83.8 % (95 % interval 80.7 % to 86.7 %), 38 without an answer counted as wrong. Repeat on 50 contexts and 50 questions in the same boot: identical on all of them, 1,475 MHz | published with [the test](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/quality/closeness-test) in Volta Max uPLIft (`quality/closeness-test/`) |
+| 2026-11-11 | two-tier (this build's profile), the reference of Volta Max uPLIft's closeness test | 513 MMLU questions, greedy, thinking off | accuracy 83.8 % (95 % interval 80.7 % to 86.7 %), 38 without an answer counted as wrong. Repeat on 50 contexts and 50 questions in the same boot: identical on all of them, 1,475 MHz | published with [the test](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/7ccbffd782da9239582e56ce165b01593d6fe71e/quality/closeness-test) in Volta Max uPLIft (`quality/closeness-test/`) |
 | 2026-11-09 | two-tier, a later boot on the engine with the three-tier changes | short set, general | 18.3 tok/s over the whole request, with 178.95 ms per round and 3.32 tokens per round in decode | `baseline/t3-N2a-g1-tput.out` |
 | 2026-11-09 | two-tier | short sets, context rows, long prompts, harness-shaped test | the sections below | private boot receipts of the same day |
 
@@ -138,7 +138,7 @@ The front page was rewritten on 2026-11-19. These figures were given only there 
 
 | What | Figure | Label |
 |---|---|---|
-| Host memory | 363 GiB available with no server running; the host-RAM experts take about 101 GB | MEASURED; ESTIMATE from the tier counts |
+| Host memory | The experts in host memory take about 101 GB | ESTIMATE from the tier counts |
 | PCIe layout of the eight-card host | four PLX switches, each on its own x16 Gen3 root port, two cards per switch at Gen3 x8 | MEASURED from sysfs |
 | ISTA-DASLab GSQ-RCO GGUF, non-expert tensors by tensor bytes | Q5_K 4.76 GiB, Q8_0 0.36 GiB, BF16 0.26 GiB, F32 0.15 GiB | MEASURED from the file header |
 | Routed experts at the official MXFP4 precision | about 269 GiB: 384 x 35.4M weights x 40 x 4.25 / 8 bytes | ESTIMATE |

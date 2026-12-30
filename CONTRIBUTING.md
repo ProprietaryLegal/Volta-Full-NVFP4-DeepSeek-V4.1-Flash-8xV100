@@ -8,7 +8,7 @@ Open an issue on [Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100](https://github.co
 counts and free memory after load, the engine log lines around the failure, and your GPU, clock and power settings.
 Please remove addresses, host names and anything from your prompts that you would not post publicly.
 
-Problems in the underlying engine belong upstream: [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), or our
+Problems in the underlying engine belong upstream: [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1CatRT), or our
 earlier build, [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017).
 
 ## Reporting a measurement

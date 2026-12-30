@@ -8,7 +8,7 @@ Dates are UTC. Every number is MEASURED on the 8-card host unless labelled other
 - **Measured as the reference of Volta Max uPLIft's closeness test** (MEASURED 2026-11-11, this repository's profile,
   1,475 MHz): 83.8 % (95 % interval 80.7 % to 86.7 %) on 513 MMLU questions, greedy, thinking off, with 38 questions
   without an answer counted as wrong. A repeat in the same boot on 50 contexts and 50 questions was identical on all
-  of them. The test, its rules, receipts and scores are in [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/quality/closeness-test).
+  of them. The test, its rules, receipts and scores are in [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/7ccbffd782da9239582e56ce165b01593d6fe71e/quality/closeness-test).
 - **Related builds** names Volta Max uPLIft's commit `b6f94ad`, the first with the `hot_iq` launcher and profile.
 
 ## 2026-11-10: first release as its own repository
@@ -22,4 +22,4 @@ Dates are UTC. Every number is MEASURED on the 8-card host unless labelled other
   measurement of those profiles. They stay in Volta Max uPLIft.
 - **Not measured.** Nothing was measured for this release. The history of the shared code before this date is in
   Volta Max uPLIft's
-  [CHANGELOG](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/CHANGELOG.md).
+  [CHANGELOG](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/CHANGELOG.md).

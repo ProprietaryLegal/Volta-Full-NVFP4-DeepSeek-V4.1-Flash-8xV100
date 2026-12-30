@@ -26,7 +26,7 @@ The steps below record the November installation. Use `$LANE/engine/src` and `$L
 
 **The public tree differs from the deployed one.** The archived series through 0059 gives tree `e082b9540245`. In the [December 25 check](https://huggingface.co/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100/blob/main/RUNNING.md#1-the-engine), the five changes in `gguf_moe.patch` applied 28 lines earlier. The resulting hash starts with `0fe2d4f0` instead of `ce09ad9d`. The November results describe the deployed engine.
 
-1. Prepare the Volta sPLIt engine (1Cat-vLLM [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) with Volta sPLIt's
+1. Prepare the Volta sPLIt engine (1Cat-vLLM [#1277](https://github.com/1CatAI/1CatRT/pull/1277) with Volta sPLIt's
    patch series and production patches) as
    [step 1 of its RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/RUNNING.md#1-the-engine-and-its-patches)
    describes, in its own venv (Python 3.12), with its compiled libraries (`v41k.so`, `v41idx.so`, `v41pidx.so`, the

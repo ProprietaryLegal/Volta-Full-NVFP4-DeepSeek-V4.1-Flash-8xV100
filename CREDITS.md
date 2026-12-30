@@ -2,7 +2,7 @@
 
 This build is PLI Labs' work: the exact NVFP4 to MXFP4 pack conversion and its checks, the native expert path, the
 residency on the cards and in host RAM, the per-stage reserve, the harness scripts and the measurements. It was first
-published as the two-tier mode of [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4). It runs on the
+published as the two-tier mode of [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/7ccbffd782da9239582e56ce165b01593d6fe71e). It runs on the
 engine of our earlier build, [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017),
 and stands on the projects below. Each is credited where its code or ideas are used. If you build on this repository,
 please credit them too. If we have missed or misdescribed anyone's contribution, please open an issue and we will
@@ -23,11 +23,11 @@ correct it. Pull request authors were checked on GitHub on 2026-11-09.
 
 ## Engine and kernels
 
-- **1CatAI** ([1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), Apache-2.0): the SM70 vLLM fork.
-  - **yangzhuxinyzx**: [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277), the DeepSeek-V4.1-Flash package for 4x
+- **1CatAI** ([1CatAI/1Cat-vLLM](https://github.com/1CatAI/1CatRT), Apache-2.0): the SM70 vLLM fork.
+  - **yangzhuxinyzx**: [#1277](https://github.com/1CatAI/1CatRT/pull/1277), the DeepSeek-V4.1-Flash package for 4x
     V100 that Volta sPLIt ports to two boards. Its loader, GGUF expert method and Engram reader are the files this build
     changes.
-  - **Peuqui**: [#742](https://github.com/1CatAI/1Cat-vLLM/pull/742), the `sm70_skinny` QPN MoE backend for NVFP4 and
+  - **Peuqui**: [#742](https://github.com/1CatAI/1CatRT/pull/742), the `sm70_skinny` QPN MoE backend for NVFP4 and
     MXFP4 (`skinny_moe_qpn_sm70`, `qpn_prepack`, the E8M0 rebase), which the native expert path calls.
   - Every author Volta sPLIt credits for its patch series: see its
     [CREDITS.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/CREDITS.md).
